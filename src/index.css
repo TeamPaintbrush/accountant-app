@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f9fafb;
+    color: #111827;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; }
+}
+
+@layer components {
+  .page-enter {
+    animation: fadeInUp 0.2s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: zoomIn 0.15s ease-out;
+  }
+
+  @keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* ─── Global Dark Mode Overrides ─────────────────────────────────── */
+
+/* Page / App background */
+.dark .bg-gray-50  { background-color: #0f172a; }
+.dark .bg-gray-100 { background-color: #1e293b; }
+
+/* Card / panel backgrounds */
+.dark .bg-white { background-color: #1e293b; }
+
+/* Borders */
+.dark .border-gray-100 { border-color: #334155; }
+.dark .border-gray-200 { border-color: #334155; }
+
+/* Text */
+.dark .text-gray-900 { color: #f1f5f9; }
+.dark .text-gray-800 { color: #e2e8f0; }
+.dark .text-gray-700 { color: #cbd5e1; }
+.dark .text-gray-600 { color: #94a3b8; }
+.dark .text-gray-500 { color: #64748b; }
+.dark .text-gray-400 { color: #475569; }
+
+/* Inputs, selects, textareas */
+.dark input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.dark select,
+.dark textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #475569;
+}
+
+/* Hover backgrounds */
+.dark .hover\:bg-gray-50:hover  { background-color: #1e293b; }
+.dark .hover\:bg-gray-100:hover { background-color: #334155; }
+
+/* Table row hover */
+.dark .hover\:bg-gray-50\/60:hover { background-color: rgba(51,65,85,0.4); }
+
+/* Table header */
+.dark .bg-gray-50\/50 { background-color: rgba(30,41,59,0.5); }
+
+/* Subtle bg used in form sections */
+.dark .bg-blue-50 { background-color: rgba(30,58,138,0.25); }
+.dark .bg-emerald-50 { background-color: rgba(6,78,59,0.25); }
+.dark .bg-amber-50 { background-color: rgba(120,53,15,0.25); }
+.dark .bg-red-50 { background-color: rgba(127,29,29,0.25); }
+.dark .bg-purple-50 { background-color: rgba(76,29,149,0.25); }
+.dark .bg-indigo-50 { background-color: rgba(49,46,129,0.25); }
+.dark .bg-cyan-50 { background-color: rgba(22,78,99,0.25); }
+.dark .bg-rose-50 { background-color: rgba(136,19,55,0.25); }
+.dark .bg-orange-50 { background-color: rgba(124,45,18,0.25); }
+
+/* Modal backdrop needs to be darker */
+.dark .bg-gray-900\/50 { background-color: rgba(2,6,23,0.7); }
+
+/* Number inputs: hide spinners */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] { appearance: textfield; }
