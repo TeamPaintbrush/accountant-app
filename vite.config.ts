@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  base: '/accountant-app/',
   server: {
     port: 4174,
     strictPort: true,
