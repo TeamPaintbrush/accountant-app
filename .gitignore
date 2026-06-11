@@ -1,2 +1,24 @@
-.env.local
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment
 .env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.suo
+*.user
+
+# Logs
+*.log
+npm-debug.log*
+
+# Claude
+.claude/settings.local.json
